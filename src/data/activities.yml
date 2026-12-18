@@ -39,6 +39,16 @@
   sessions: [2026-01-30]
   confirmed: true
 
+- id: yuanluo-series-2026
+  title: 원혈과 낙혈로 읽는 경락의 생리적 조절 시스템 (5강)
+  type: education
+  format: online
+  sessions: [2026-02-11, 2026-02-18, 2026-03-04, 2026-03-11, 2026-03-25]
+  time: "19:30–21:30"
+  partner: AAAMA
+  relation: joint
+  confirmed: true
+
 - id: agm-2026
   title: 2026 정기총회
   type: meeting
@@ -167,7 +177,7 @@
   title: 실전 방제학 강의 (임상 핵심 처방 노하우, 10강)
   type: education
   format: online
-  sessions: [2025-04-09, 2025-05-14, 2025-05-21, 2025-06-04, 2025-06-25, 2025-07-09]
+  sessions: [2025-04-09, 2025-04-23, 2025-04-30, 2025-05-14, 2025-05-21, 2025-06-04, 2025-06-11, 2025-06-25, 2025-07-02, 2025-07-09]
   time: "20:00–22:00"
   partner: AAAMA
   relation: joint
@@ -274,6 +284,16 @@
   relation: partner
   confirmed: true
 
+- id: herbology-course-2024
+  title: 실전 본초학 강의 (10강)
+  type: education
+  format: online
+  sessions: [2024-04-16, 2024-04-23, 2024-05-07, 2024-05-28, 2024-06-18, 2024-06-25, 2024-07-09, 2024-07-16]
+  time: "20:00–22:00"
+  partner: AAAMA
+  relation: joint
+  confirmed: true
+
 - id: agm-2024
   title: 2024 정기총회
   type: meeting
@@ -361,6 +381,16 @@
   sessions: [2023-06-07]
   venue: New Westminster
   confirmed: false
+
+- id: pain-lecture-2023-06
+  title: 통증사냥법을 기초로 한 한방 통증 치료
+  type: education
+  format: online
+  sessions: [2023-06-28]
+  time: "19:00–21:00"
+  partner: AAAMA
+  relation: joint
+  confirmed: true
 
 - id: banxia-2023
   title: 반하사심탕 증례와 복진 실습
