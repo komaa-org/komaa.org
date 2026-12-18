@@ -370,12 +370,32 @@
   venue: PCU College
   confirmed: true
 
-- id: lectures-2023-fall
-  title: KOMAA 정기 강의
+- id: pharmacy-2023-09
+  title: 현직 약사로부터 듣는 빈용 양방약
   type: education
-  format: unknown
-  sessions: [2023-09-27, 2023-10-25, 2023-11-22]
-  confirmed: false
+  format: in-person
+  sessions: [2023-09-27]
+  time: "19:00–21:30"
+  venue: PCU College
+  confirmed: true
+
+- id: pain-protocol-2023-10
+  title: 누구나 쉽게 따라 할 수 있는 통증 치료 프로토콜 (전침)
+  type: education
+  format: in-person
+  sessions: [2023-10-25]
+  time: "19:00"
+  venue: PCU College
+  confirmed: true
+
+- id: shoulder-back-2023-11
+  title: 어깨관절·허리 질환의 다각적 치료 접근법
+  type: education
+  format: in-person
+  sessions: [2023-11-22]
+  time: "19:00"
+  venue: PCU College
+  confirmed: true
 
 - id: year-end-2023
   title: 2023 송년회
