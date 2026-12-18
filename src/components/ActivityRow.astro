@@ -1,5 +1,5 @@
 ---
-import { type Activity, FORMAT_LABEL, lastDay, firstDay } from '../lib/activities';
+import { type Activity, FORMAT_LABEL, lastDay, firstDay, relationLabel } from '../lib/activities';
 
 interface Props {
   activity: Activity;
@@ -13,7 +13,7 @@ const [, m, d] = day.split('-').map(Number);
 const meta = [
   FORMAT_LABEL[a.format],
   a.sessions.length > 1 ? `${a.sessions.length}회` : null,
-  a.partner ? `${a.partner} 공동` : null,
+  relationLabel(a),
   a.fee ?? null,
 ]
   .filter(Boolean)

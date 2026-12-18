@@ -79,7 +79,7 @@ npm run preview   # 빌드 결과 미리보기
    ---
    ```
 
-2. **활동 기록**: `src/data/activities.yml` 에 한 항목을 추가합니다. 홈의 대시보드 숫자, "다가오는 교육·행사", 교육 페이지 목록은 여기서 만들어집니다. `sessions` 에 행사 날짜를 적으면, 마지막 날짜가 지난 다음 날부터 자동으로 "지난 행사"로 옮겨집니다 (매일 한 번 다시 빌드).
+2. **활동 기록**: `src/data/activities.yml` 에 한 항목을 추가합니다. 홈의 대시보드 숫자, "다가오는 교육·행사", 교육 페이지 목록은 여기서 만들어집니다. `sessions` 에 행사 날짜를 적으면, 마지막 날짜가 지난 다음 날부터 자동으로 "지난 행사"로 옮겨집니다 (매일 한 번 다시 빌드). 파트너 협회·학회와 함께한 활동은 `partner` 에 이름을, `relation` 에 `joint`(공동 개최) 또는 `partner`(파트너 주관 연계)를 적습니다. 대시보드의 협회 활동 숫자에는 KOMAA 주관과 공동 개최만 들어가고, 파트너 주관 연계 활동은 따로 표시됩니다. 외부 기관이 주관한 수업(예: 응급처치 재인증)은 넣지 않습니다.
 
    ```yaml
    - id: pain-neuroscience-series-2026
@@ -126,4 +126,4 @@ npm run preview   # 빌드 결과 미리보기
 - `src/data/executives.yml` 의 사진·서명은 임시 이미지(placehold.co)이고, 직함은 "2024–2025" 기준입니다.
 - 교육 글 대부분은 글 안에 자체 `<style>` 과 글꼴을 갖고 있어 사이트 공통 디자인과 모양이 다릅니다. 새 글은 DESIGN.md 의 규칙을 따르고, 예전 글은 그대로 둡니다.
 - `public/assets/js/` 의 instafeed 스크립트는 어떤 페이지에서도 쓰지 않습니다. Instagram 은 LightWidget iframe 으로 보여줍니다.
-- `activities.yml` 의 `confirmed: false` 항목(1월 강의 주제, 10월 응급처치 수업 주최)은 내용 확인이 필요합니다.
+- `activities.yml` 의 `confirmed: false` 항목(1월 강의 주제)은 내용 확인이 필요합니다.

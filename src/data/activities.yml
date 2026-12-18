@@ -12,7 +12,11 @@
 #   sessions   행사 날짜 목록 (YYYY-MM-DD, 밴쿠버 시간 기준)
 #   time       표시용 시간 (선택)
 #   venue      장소 (선택, 공개된 장소만)
-#   partner    공동 주최 협회 (선택)
+#   partner    함께한 파트너 협회·학회 이름 (선택, 예: AAAMA, NAANA)
+#   relation   partner 가 있을 때 관계 (선택)
+#                joint   KOMAA 와 파트너가 공동 개최
+#                partner 파트너가 주관하고 KOMAA 회원이 함께한 연계 활동
+#              (없으면 KOMAA 주관. 대시보드의 협회 활동 수에는 KOMAA 주관과 공동 개최만 들어간다)
 #   fee        참가비 안내 (선택)
 #   post       관련 공지 글 파일 이름에서 날짜를 뺀 부분 (선택)
 #   confirmed  false 면 세부 내용이 아직 확인되지 않은 항목
@@ -67,6 +71,7 @@
   sessions: [2026-05-27]
   time: "19:30–21:30"
   partner: AAAMA
+  relation: joint
   fee: KOMAA·AAAMA 정회원 무료
   post: wenbing-seminar-2026
   confirmed: true
@@ -88,13 +93,30 @@
   sessions: [2026-07-22, 2026-07-29, 2026-08-05]
   time: "19:00–21:00"
   partner: AAAMA
+  relation: joint
   fee: KOMAA·AAAMA 회원
   post: medical-history-lecture-series-2026
   confirmed: true
 
-- id: first-aid-recert-2026
-  title: 응급처치 재인증 단체 수업
+# 2026-10-18 응급처치 재인증 단체 수업은 외부 교육기관이 주관한 수업이라 협회 활동에서 뺐다.
+
+# 파트너 학회 주관 연계 활동 (NAANA 강의는 AAAMA 온라인 강의실로 진행)
+- id: naana-acupotomy-anatomy-2026
+  title: NAANA 도침해부학 4강 (목·얼굴, 어깨·팔·손목, 허리, 골반·무릎·발목)
   type: education
+  format: online
+  sessions: [2026-03-18, 2026-06-10, 2026-08-05, 2026-10-07]
+  time: "19:00–21:00"
+  partner: NAANA
+  relation: partner
+  confirmed: true
+
+- id: naana-virginia-handson-2026
+  title: NAANA 도침 현장 실습 (버지니아)
+  type: workshop
   format: in-person
-  sessions: [2026-10-18]
-  confirmed: false
+  sessions: [2026-04-11, 2026-04-12]
+  venue: Annandale, Virginia (미국)
+  partner: NAANA
+  relation: partner
+  confirmed: true

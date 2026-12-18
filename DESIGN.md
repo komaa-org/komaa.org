@@ -56,7 +56,7 @@
 |---|---|---|
 | 헤더 | `components/Header.astro` | 로고 + 메뉴 + 오른쪽 회원가입 버튼(accent). 현재 페이지는 굵게, `aria-current` |
 | 푸터 | `components/Footer.astro` | 진녹색 바탕, 연락처와 정책 링크 |
-| 활동 대시보드 | `components/Dashboard.astro` | `activities.yml` 에서 빌드 때 집계. 숫자 카드 4개, 월별 막대, 진행 방식 비율. 차트에는 `role="img"` 와 숫자를 읽어주는 `aria-label` |
+| 활동 대시보드 | `components/Dashboard.astro` | `activities.yml` 에서 빌드 때 집계. 숫자 카드 4개, 월별 막대, 진행 방식 비율. 협회 활동(KOMAA 주관·공동 개최)은 `jade` 막대, 파트너 주관 연계 활동은 그 위에 `jade-soft` 바탕 + `jade` 테두리 막대로 쌓고 범례를 둔다. 차트에는 `role="img"` 와 숫자를 읽어주는 `aria-label` |
 | 행사 한 줄 | `components/ActivityRow.astro` | 왼쪽에 큰 날짜, 오른쪽에 제목과 "방식 · 회차 · 공동 주최 · 참가비" |
 | 글 목록 | `components/PostList.astro` | 제목 + 게시일, 구분선 있는 한 장의 카드 |
 | 방식 필터 | `components/ActivityFilter.tsx` | React 아일랜드. 둥근 토글 버튼, `aria-pressed`, 높이 44px 이상 |

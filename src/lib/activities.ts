@@ -3,6 +3,8 @@ import raw from "../data/activities.yml?raw";
 
 export type ActivityType = "education" | "workshop" | "meeting" | "admin";
 export type ActivityFormat = "online" | "in-person" | "hybrid" | "unknown";
+/** joint: KOMAA·파트너 공동 개최, partner: 파트너 주관 연계 활동. 없으면 KOMAA 주관. */
+export type ActivityRelation = "joint" | "partner";
 
 export interface Activity {
   id: string;
@@ -13,6 +15,7 @@ export interface Activity {
   time?: string;
   venue?: string;
   partner?: string;
+  relation?: ActivityRelation;
   fee?: string;
   post?: string;
   confirmed: boolean;
@@ -54,22 +57,45 @@ export function past(day = today()): Activity[] {
   return activities.filter((a) => isEvent(a) && lastDay(a) < day).sort((a, b) => lastDay(b).localeCompare(lastDay(a)));
 }
 
+/** 협회 자체 활동 (KOMAA 주관 + 공동 개최). 파트너 주관 연계 활동은 따로 센다. */
+export const isOwn = (a: Activity) => a.relation !== "partner";
+
+/** "AAAMA 공동", "NAANA 주관 · 연계" 처럼 목록에 붙는 짧은 설명. */
+export function relationLabel(a: Activity): string | null {
+  if (!a.partner) return null;
+  return a.relation === "partner" ? `${a.partner} 주관 · 연계` : `${a.partner} 공동`;
+}
+
 export function stats(year: number) {
-  const inYear = activities.filter((a) => isEvent(a) && a.sessions.some((s) => s.startsWith(String(year))));
-  const sessions = inYear.flatMap((a) => a.sessions.filter((s) => s.startsWith(String(year))).map((s) => ({ a, s })));
-  const byMonth = Array.from({ length: 12 }, (_, i) => {
-    const mm = String(i + 1).padStart(2, "0");
-    return sessions.filter(({ s }) => s.slice(5, 7) === mm).length;
-  });
+  const y = String(year);
+  const inYear = activities.filter((a) => isEvent(a) && a.sessions.some((s) => s.startsWith(y)));
+  const sessionsOf = (list: Activity[]) =>
+    list.flatMap((a) => a.sessions.filter((s) => s.startsWith(y)).map((s) => ({ a, s })));
+  const own = inYear.filter(isOwn);
+  const sessions = sessionsOf(own);
+  const partnerSessions = sessionsOf(inYear.filter((a) => !isOwn(a)));
+  const perMonth = (list: { s: string }[]) =>
+    Array.from({ length: 12 }, (_, i) => {
+      const mm = String(i + 1).padStart(2, "0");
+      return list.filter(({ s }) => s.slice(5, 7) === mm).length;
+    });
   const count = (f: ActivityFormat) => sessions.filter(({ a }) => a.format === f).length;
+  const linked = inYear.filter((a) => a.partner);
+  const byPartner = [...new Set(linked.map((a) => a.partner as string))].map((name) => ({
+    name,
+    count: linked.filter((a) => a.partner === name).length,
+  }));
   return {
-    programs: inYear.filter((a) => a.type === "education" || a.type === "workshop").length,
+    programs: own.filter((a) => a.type === "education" || a.type === "workshop").length,
     sessions: sessions.length,
-    partnered: inYear.filter((a) => a.partner).length,
+    /** 파트너와 함께한 프로그램 (공동 개최 + 연계) */
+    partnered: linked.length,
+    byPartner,
     online: count("online"),
     inPerson: count("in-person"),
     unknown: count("unknown") + count("hybrid"),
-    byMonth,
+    byMonth: perMonth(sessions),
+    byMonthPartner: perMonth(partnerSessions),
   };
 }
 
