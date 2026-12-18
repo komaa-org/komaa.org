@@ -102,12 +102,13 @@
   confirmed: true
 
 - id: lecture-2026-10
-  title: KOMAA 정기 강의
+  title: 침과 함께 쓰는 손 — 오스테오패시 기법의 한의 임상 응용
   type: education
   format: in-person
   sessions: [2026-10-28]
+  time: "19:00–21:00"
   venue: PCU College
-  confirmed: false
+  confirmed: true
 
 - id: year-end-2026
   title: 2026 송년회
@@ -150,6 +151,15 @@
   partner: AAAMA
   relation: joint
   fee: KOMAA·AAAMA 회원 무료
+  confirmed: true
+
+- id: lecture-2025-02
+  title: 영기·위기·삼초
+  type: education
+  format: in-person
+  sessions: [2025-02-26]
+  time: "19:00–21:00"
+  venue: PCU College
   confirmed: true
 
 # 10강 중 메일·일정으로 날짜가 확인된 6회만 적었다.
