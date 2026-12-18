@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "[연회비] 2027년 KOMAA 연회비 납부 안내"
-date: 2027-01-01 12:00:00 -0800
+date: 2026-12-18 12:00:00 -0800
 categories: [notice]
 tags: [연회비, 안내]
 ---
