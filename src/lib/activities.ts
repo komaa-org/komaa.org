@@ -93,10 +93,22 @@ export function stats(year: number) {
     byPartner,
     online: count("online"),
     inPerson: count("in-person"),
-    unknown: count("unknown") + count("hybrid"),
+    hybrid: count("hybrid"),
+    unknown: count("unknown"),
+    /** 주제·방식 같은 세부 내용을 아직 확인하지 못한 협회 활동 수 */
+    unconfirmed: own.filter((a) => !a.confirmed).length,
     byMonth: perMonth(sessions),
     byMonthPartner: perMonth(partnerSessions),
   };
+}
+
+/** 협회 활동(KOMAA 주관·공동 개최) 기록이 있는 해. 최근 해가 먼저. 올해 이후는 뺀다. */
+export function activityYears(day = today()): number[] {
+  const current = Number(day.slice(0, 4));
+  const ys = activities
+    .filter((a) => isEvent(a) && isOwn(a))
+    .flatMap((a) => a.sessions.map((s) => Number(s.slice(0, 4))));
+  return [...new Set(ys)].filter((y) => y <= current).sort((a, b) => b - a);
 }
 
 export const FORMAT_LABEL: Record<ActivityFormat, string> = {

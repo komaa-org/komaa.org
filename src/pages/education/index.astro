@@ -3,19 +3,22 @@ import PostList from '../../components/PostList.astro';
 import PageLayout from '../../layouts/PageLayout.astro';
 import ActivityRow from '../../components/ActivityRow.astro';
 import ActivityFilter, { type FilterItem } from '../../components/ActivityFilter';
-import { upcoming, past, today, FORMAT_LABEL, TYPE_LABEL, formatSessions, relationLabel } from '../../lib/activities';
+import { upcoming, past, today, FORMAT_LABEL, TYPE_LABEL, formatSessions, relationLabel, lastDay } from '../../lib/activities';
 import { getPosts, postUrlBySlug } from '../../lib/posts';
 
 const day = today();
 const urls = await postUrlBySlug();
 const next = upcoming(day);
+const thisYear = day.slice(0, 4);
+// 지난 해 행사는 날짜 앞에 연도를 붙이고, 확인하지 못한 진행 방식은 "미확인" 으로 쓴다.
 const items: FilterItem[] = past(day).map((a) => ({
   id: a.id,
   title: a.title,
   format: a.format,
-  formatLabel: FORMAT_LABEL[a.format],
+  formatLabel: a.format === 'unknown' ? '방식 미확인' : FORMAT_LABEL[a.format],
   typeLabel: a.sessions.length > 1 ? `${TYPE_LABEL[a.type]} ${a.sessions.length}회` : TYPE_LABEL[a.type],
-  when: formatSessions(a) + (a.time ? ` · ${a.time}` : ''),
+  when:
+    (lastDay(a).startsWith(thisYear) ? '' : `${lastDay(a).slice(0, 4)}년 `) + formatSessions(a) + (a.time ? ` · ${a.time}` : ''),
   note: [relationLabel(a), a.fee ?? null, a.venue ?? null].filter(Boolean).join(' · '),
   href: a.post ? urls.get(a.post) : undefined,
 }));

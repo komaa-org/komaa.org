@@ -19,7 +19,10 @@
 #              (없으면 KOMAA 주관. 대시보드의 협회 활동 수에는 KOMAA 주관과 공동 개최만 들어간다)
 #   fee        참가비 안내 (선택)
 #   post       관련 공지 글 파일 이름에서 날짜를 뺀 부분 (선택)
-#   confirmed  false 면 세부 내용이 아직 확인되지 않은 항목
+#   confirmed  false 면 세부 내용(주제·방식 등)이 아직 확인되지 않은 항목
+#
+# 2023–2025년 기록은 남아 있는 협회 공지 메일과 일정에서 옮겼다 (2026-12 정리).
+# 강사 이름은 넣지 않고 주제만 적는다. 2022년 이전은 남은 기록이 없어 넣지 않았다.
 
 - id: annual-dues-2026
   title: 2026년 연회비 납부 안내
@@ -98,6 +101,21 @@
   post: medical-history-lecture-series-2026
   confirmed: true
 
+- id: lecture-2026-10
+  title: KOMAA 정기 강의
+  type: education
+  format: in-person
+  sessions: [2026-10-28]
+  venue: PCU College
+  confirmed: false
+
+- id: year-end-2026
+  title: 2026 송년회
+  type: meeting
+  format: in-person
+  sessions: [2026-11-28]
+  confirmed: true
+
 # 2026-10-18 응급처치 재인증 단체 수업은 외부 교육기관이 주관한 수업이라 협회 활동에서 뺐다.
 
 # 파트너 학회 주관 연계 활동 (NAANA 강의는 AAAMA 온라인 강의실로 진행)
@@ -119,4 +137,219 @@
   venue: Annandale, Virginia (미국)
   partner: NAANA
   relation: partner
+  confirmed: true
+
+# ───────────────────────── 2025 ─────────────────────────
+
+- id: fracture-osteoporosis-2025
+  title: 골절의 진단과 골다공증 한약치료
+  type: education
+  format: online
+  sessions: [2025-01-29]
+  time: "19:00–21:00"
+  partner: AAAMA
+  relation: joint
+  fee: KOMAA·AAAMA 회원 무료
+  confirmed: true
+
+# 10강 중 메일·일정으로 날짜가 확인된 6회만 적었다.
+- id: formula-course-2025
+  title: 실전 방제학 강의 (임상 핵심 처방 노하우, 10강)
+  type: education
+  format: online
+  sessions: [2025-04-09, 2025-05-14, 2025-05-21, 2025-06-04, 2025-06-25, 2025-07-09]
+  time: "20:00–22:00"
+  partner: AAAMA
+  relation: joint
+  confirmed: true
+
+- id: agm-2025
+  title: 2025 정기총회
+  type: meeting
+  format: in-person
+  sessions: [2025-04-26]
+  confirmed: true
+
+- id: lecture-2025-06
+  title: KOMAA 정기 강의
+  type: education
+  format: in-person
+  sessions: [2025-06-28]
+  venue: BCIT
+  confirmed: false
+
+- id: symposium-2025
+  title: 제1회 KOMAA 북미 합동 한의학 심포지엄
+  type: education
+  format: in-person
+  sessions: [2025-07-27]
+  time: "09:00–19:00"
+  venue: BCIT
+  confirmed: true
+
+- id: seminar-2025-09
+  title: KOMAA 세미나
+  type: education
+  format: in-person
+  sessions: [2025-09-24]
+  venue: PCU College
+  confirmed: false
+
+- id: year-end-2025
+  title: 2025 송년회
+  type: meeting
+  format: in-person
+  sessions: [2025-11-29]
+  confirmed: true
+
+# 5회 중 날짜가 확인된 4회만 적었다.
+- id: naana-acupotomy-2025
+  title: NAANA 도침 정기 실습강의
+  type: education
+  format: online
+  sessions: [2025-03-12, 2025-04-16, 2025-06-18, 2025-08-13]
+  time: "19:00–21:00"
+  partner: NAANA
+  relation: partner
+  confirmed: true
+
+- id: naana-whole-body-2025
+  title: NAANA 몸 전체 도침 핵심 포인트
+  type: workshop
+  format: hybrid
+  sessions: [2025-12-06]
+  partner: NAANA
+  relation: partner
+  confirmed: true
+
+# ───────────────────────── 2024 ─────────────────────────
+
+- id: naana-first-lecture-2024
+  title: NAANA 첫 도침 강의
+  type: education
+  format: unknown
+  sessions: [2024-01-21]
+  partner: NAANA
+  relation: partner
+  confirmed: true
+
+- id: naana-practicum-2024
+  title: NAANA 도침 월례 실습
+  type: workshop
+  format: in-person
+  sessions: [2024-02-17, 2024-03-16, 2024-04-13, 2024-05-18, 2024-06-15]
+  time: "18:00–20:00"
+  venue: Burnaby
+  partner: NAANA
+  relation: partner
+  confirmed: true
+
+- id: agm-2024
+  title: 2024 정기총회
+  type: meeting
+  format: in-person
+  sessions: [2024-04-20]
+  venue: Burnaby
+  confirmed: true
+
+- id: neuropsychiatry-2024
+  title: 신경정신과 질환의 한의학적 치료 (상한방·온병방·후세방)
+  type: education
+  format: online
+  sessions: [2024-04-28, 2024-05-26]
+  partner: 사우스베일로 동문회
+  relation: partner
+  confirmed: true
+
+- id: vegas-acupotomy-2024
+  title: 라스베가스 도침 실습세미나 (NAANA·AAAMA·KOMAA 공동)
+  type: workshop
+  format: in-person
+  sessions: [2024-07-04]
+  venue: Las Vegas (미국)
+  partner: NAANA
+  relation: joint
+  confirmed: true
+
+- id: iastm-2024
+  title: 이학검사와 IASTM을 이용한 근막이완술
+  type: workshop
+  format: hybrid
+  sessions: [2024-09-21]
+  time: "18:30–21:30"
+  venue: BCIT
+  partner: AAAMA
+  relation: joint
+  confirmed: true
+
+- id: year-end-2024
+  title: 2024 송년회
+  type: meeting
+  format: in-person
+  sessions: [2024-11-30]
+  confirmed: true
+
+# ───────────────────────── 2023 ─────────────────────────
+# 2023년 2월 이후 기록만 남아 있다. 9–11월 강의 세 건은 주제와 방식을 확인하지 못했다.
+
+- id: open-lecture-2023
+  title: KOMAA 공개강좌
+  type: education
+  format: in-person
+  sessions: [2023-02-15]
+  venue: PCU College
+  confirmed: false
+
+- id: guizhi-2023
+  title: "보수교육: 계지제"
+  type: education
+  format: online
+  sessions: [2023-03-31]
+  time: "19:00"
+  confirmed: true
+
+- id: agm-2023
+  title: 2023 정기총회
+  type: meeting
+  format: in-person
+  sessions: [2023-04-30]
+  venue: Burnaby
+  confirmed: true
+
+- id: lab-results-2023
+  title: 병원 검사 결과 판독
+  type: education
+  format: in-person
+  sessions: [2023-05-29]
+  venue: PCU College
+  confirmed: true
+
+- id: lecture-2023-06
+  title: KOMAA 정기 강의
+  type: education
+  format: in-person
+  sessions: [2023-06-07]
+  venue: New Westminster
+  confirmed: false
+
+- id: banxia-2023
+  title: 반하사심탕 증례와 복진 실습
+  type: workshop
+  format: in-person
+  sessions: [2023-08-23]
+  venue: PCU College
+  confirmed: true
+
+- id: lectures-2023-fall
+  title: KOMAA 정기 강의
+  type: education
+  format: unknown
+  sessions: [2023-09-27, 2023-10-25, 2023-11-22]
+  confirmed: false
+
+- id: year-end-2023
+  title: 2023 송년회
+  type: meeting
+  format: in-person
+  sessions: [2023-12-16]
   confirmed: true
