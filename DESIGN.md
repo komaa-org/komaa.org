@@ -7,7 +7,7 @@
 
 - **차분하고 믿음직한 전문 단체.** 진녹색(먹·옥) 바탕에 따뜻한 종이색, 강조는 한 가지(적갈색)만.
 - **내용이 먼저.** 장식 애니메이션, 그라데이션 배경, 이모지 아이콘은 쓰지 않습니다.
-- **정적인 것이 기본.** 페이지는 Astro 컴포넌트로 빌드할 때 완성하고, 상호작용이 꼭 필요한 부분만 React 아일랜드로 만듭니다. 지금은 교육 페이지의 방식별 필터(`ActivityFilter.tsx`) 하나뿐입니다.
+- **정적인 것이 기본.** 페이지는 Astro 컴포넌트로 빌드할 때 완성하고, 상호작용이 꼭 필요한 부분만 React 아일랜드로 만듭니다. 지금은 교육 페이지의 방식별 필터(`ActivityFilter.tsx`) 하나뿐입니다. 홈 대시보드의 연도 탭은 몇 줄짜리 인라인 스크립트로 처리합니다.
 
 ## 색 (토큰 이름은 Tailwind 클래스로 그대로 씀: `bg-ink`, `text-muted` 등)
 
@@ -56,7 +56,7 @@
 |---|---|---|
 | 헤더 | `components/Header.astro` | 로고 + 메뉴 + 오른쪽 회원가입 버튼(accent). 현재 페이지는 굵게, `aria-current` |
 | 푸터 | `components/Footer.astro` | 진녹색 바탕, 연락처와 정책 링크 |
-| 활동 대시보드 | `components/Dashboard.astro` | `activities.yml` 에서 빌드 때 집계. 숫자 카드 4개, 월별 막대, 진행 방식 비율. 협회 활동(KOMAA 주관·공동 개최)은 `jade` 막대, 파트너 주관 연계 활동은 그 위에 `jade-soft` 바탕 + `jade` 테두리 막대로 쌓고 범례를 둔다. 차트에는 `role="img"` 와 숫자를 읽어주는 `aria-label` |
+| 활동 대시보드 | `components/Dashboard.astro` + `DashboardYear.astro` | `activities.yml` 에서 빌드 때 해마다 집계해 패널을 만들어 두고, 연도 탭(`role="tablist"`, 선택 탭 `ink` 바탕)과 이전·다음 해 버튼(44px), ←/→/Home/End 키로 바꿔 본다. 처음엔 올해. 작은 인라인 스크립트만 쓰고 React 아일랜드는 쓰지 않는다. 지난 해 패널 아래에는 "남은 공지·일정으로 다시 모은 기록" 안내를 둔다. 숫자 카드 4개, 월별 막대, 진행 방식 비율. 협회 활동(KOMAA 주관·공동 개최)은 `jade` 막대, 파트너 주관 연계 활동은 그 위에 `jade-soft` 바탕 + `jade` 테두리 막대로 쌓고 범례를 둔다. 차트에는 `role="img"` 와 숫자를 읽어주는 `aria-label` |
 | 행사 한 줄 | `components/ActivityRow.astro` | 왼쪽에 큰 날짜, 오른쪽에 제목과 "방식 · 회차 · 공동 주최 · 참가비" |
 | 글 목록 | `components/PostList.astro` | 제목 + 게시일, 구분선 있는 한 장의 카드 |
 | 방식 필터 | `components/ActivityFilter.tsx` | React 아일랜드. 둥근 토글 버튼, `aria-pressed`, 높이 44px 이상 |

@@ -9,7 +9,6 @@ import { getPosts, postUrlBySlug } from '../lib/posts';
 import { site } from '../data/navigation';
 
 const day = today();
-const year = Number(day.slice(0, 4));
 const urls = await postUrlBySlug();
 const next = upcoming(day).slice(0, 3);
 const recent = past(day).slice(0, 4);
@@ -44,7 +43,7 @@ const benefits = [
     </div>
   </section>
 
-  <Dashboard year={year} />
+  <Dashboard />
 
   <section class="mx-auto max-w-[1180px] px-6 py-8">
     <div class="flex flex-wrap gap-6">

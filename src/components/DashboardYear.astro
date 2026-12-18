@@ -1,0 +1,114 @@
+---
+import { stats } from '../lib/activities';
+
+interface Props {
+  year: number;
+  /** 올해인지. 지난 해는 "방식 미정" 대신 "방식 미확인" 으로 쓰고 집계 기준을 밝힌다. */
+  current: boolean;
+}
+const { year, current } = Astro.props;
+const s = stats(year);
+const names = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+const max = Math.max(1, ...s.byMonth.map((c, i) => c + s.byMonthPartner[i]));
+const hasPartner = s.byMonthPartner.some((c) => c > 0);
+const chartLabel =
+  '월별 횟수: ' +
+  s.byMonth
+    .map((c, i) => `${names[i]} 협회 ${c}회` + (s.byMonthPartner[i] ? `, 파트너 연계 ${s.byMonthPartner[i]}회` : ''))
+    .join('; ');
+const total = Math.max(1, s.online + s.inPerson + s.hybrid + s.unknown);
+const unknownLabel = current ? '방식 미정' : '방식 미확인';
+const kpis = [
+  { label: '교육 프로그램', value: `${s.programs}`, note: '강의·세미나·워크숍' },
+  { label: '행사·강의 일정', value: `${s.sessions}회`, note: '총회·송년회 포함, 파트너 주관 제외' },
+  {
+    label: '파트너 협회·학회와 함께',
+    value: `${s.partnered}`,
+    note: s.byPartner.map((p) => `${p.name} ${p.count}`).join(' · ') || '공동 개최·연계 프로그램',
+  },
+  { label: '온라인 진행', value: `${s.online}회`, note: `대면 ${s.inPerson}회` + (s.hybrid ? ` · 대면+중계 ${s.hybrid}회` : '') },
+];
+---
+<div>
+  <div class="mt-6 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+  {
+    kpis.map((k) => (
+      <div class="rounded-card border border-line bg-surface px-6 py-5">
+        <p class="text-sm text-muted">{k.label}</p>
+        <p class="mt-1.5 text-4xl font-bold leading-tight text-ink">{k.value}</p>
+        <p class="mt-2 text-[13px] text-muted">{k.note}</p>
+      </div>
+    ))
+  }
+</div>
+
+<div class="mt-4 flex flex-wrap gap-4">
+  <div class="min-w-0 flex-[999_1_560px] rounded-card border border-line bg-surface px-6 py-5">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h3 class="text-[17px] font-bold text-ink">월별 행사·강의 횟수</h3>
+      {hasPartner && (
+        <p aria-hidden="true" class="flex gap-4 text-xs text-muted">
+          <span><span class="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm bg-jade" />협회 (공동 개최 포함)</span>
+          <span><span class="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm border border-jade bg-jade-soft" />파트너 주관 연계</span>
+        </p>
+      )}
+    </div>
+    <div role="img" aria-label={chartLabel} class="mt-4 flex h-44 items-end gap-2 border-b border-line-strong">
+      {
+        s.byMonth.map((c, i) => {
+          const p = s.byMonthPartner[i];
+          const h = (n: number) => Math.round((n / max) * 132);
+          return (
+            <div class="flex h-full flex-1 flex-col items-center justify-end">
+              <span aria-hidden="true" class="mb-1.5 text-xs text-text-2">{c + p || ''}</span>
+              {p > 0 && (
+                <div
+                  aria-hidden="true"
+                  class="w-full max-w-9 rounded-t-md border border-b-0 border-jade bg-jade-soft"
+                  style={`height: ${h(p)}px`}
+                />
+              )}
+              <div
+                aria-hidden="true"
+                class:list={['w-full max-w-9', c ? 'bg-jade' : 'bg-line', p ? '' : 'rounded-t-md']}
+                style={`height: ${c ? h(c) : p ? 0 : 3}px`}
+              />
+            </div>
+          );
+        })
+      }
+    </div>
+    <div aria-hidden="true" class="mt-2 flex gap-2">
+      {names.map((n) => <span class="flex-1 text-center text-xs text-muted">{n}</span>)}
+    </div>
+  </div>
+
+  <div class="min-w-0 flex-[1_1_300px] rounded-card border border-line bg-surface px-6 py-5">
+    <h3 class="text-[17px] font-bold text-ink">진행 방식 <span class="text-sm font-normal text-muted">(협회 활동)</span></h3>
+    <div aria-hidden="true" class="mt-5 flex h-3.5 overflow-hidden rounded-full">
+      <div class="bg-jade" style={`flex: ${s.online}`} />
+      <div class="bg-ochre" style={`flex: ${s.inPerson}`} />
+      <div class="bg-ochre-soft" style={`flex: ${s.hybrid}`} />
+      <div class="bg-line-strong" style={`flex: ${s.unknown}`} />
+    </div>
+    <ul class="mt-4 flex flex-col gap-2.5 text-[15px]">
+      <li class="flex justify-between"><span><span aria-hidden="true" class="mr-2 inline-block h-2.5 w-2.5 rounded-sm bg-jade" />온라인 (Zoom)</span><strong>{s.online}회</strong></li>
+      <li class="flex justify-between"><span><span aria-hidden="true" class="mr-2 inline-block h-2.5 w-2.5 rounded-sm bg-ochre" />대면</span><strong>{s.inPerson}회</strong></li>
+      {s.hybrid > 0 && (
+        <li class="flex justify-between"><span><span aria-hidden="true" class="mr-2 inline-block h-2.5 w-2.5 rounded-sm border border-ochre bg-ochre-soft" />대면 + 온라인 중계</span><strong>{s.hybrid}회</strong></li>
+      )}
+      {s.unknown > 0 && (
+        <li class="flex justify-between text-muted"><span><span aria-hidden="true" class="mr-2 inline-block h-2.5 w-2.5 rounded-sm bg-line-strong" />{unknownLabel}</span><strong>{s.unknown}회</strong></li>
+      )}
+    </ul>
+    <p class="mt-4 text-xs text-muted">전체 {total}회 기준</p>
+  </div>
+</div>
+{
+  !current && (
+    <p class="mt-3 text-[13px] text-muted">
+      남아 있는 협회 공지와 일정으로 다시 모은 기록입니다.{s.unconfirmed > 0 && ` 주제나 방식을 아직 확인하지 못한 행사 ${s.unconfirmed}건이 들어 있습니다.`}
+    </p>
+  )
+}
+</div>
