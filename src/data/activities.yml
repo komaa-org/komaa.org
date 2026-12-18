@@ -102,12 +102,13 @@
   confirmed: true
 
 - id: lecture-2026-10
-  title: KOMAA 정기 강의
+  title: 침과 함께 쓰는 손 — 오스테오패시 기법의 한의 임상 응용
   type: education
   format: in-person
   sessions: [2026-10-28]
+  time: "19:00–21:00"
   venue: PCU College
-  confirmed: false
+  confirmed: true
 
 - id: year-end-2026
   title: 2026 송년회
@@ -152,6 +153,15 @@
   fee: KOMAA·AAAMA 회원 무료
   confirmed: true
 
+- id: lecture-2025-02
+  title: 영기·위기·삼초
+  type: education
+  format: in-person
+  sessions: [2025-02-26]
+  time: "19:00–21:00"
+  venue: PCU College
+  confirmed: true
+
 # 10강 중 메일·일정으로 날짜가 확인된 6회만 적었다.
 - id: formula-course-2025
   title: 실전 방제학 강의 (임상 핵심 처방 노하우, 10강)
@@ -171,12 +181,13 @@
   confirmed: true
 
 - id: lecture-2025-06
-  title: KOMAA 정기 강의
+  title: 사상의학 & 팔체질의학 입문
   type: education
   format: in-person
   sessions: [2025-06-28]
+  time: "17:00–21:00"
   venue: BCIT
-  confirmed: false
+  confirmed: true
 
 - id: symposium-2025
   title: 제1회 KOMAA 북미 합동 한의학 심포지엄
@@ -188,12 +199,31 @@
   confirmed: true
 
 - id: seminar-2025-09
-  title: KOMAA 세미나
+  title: 자가면역 질환의 이해와 류마티스 관절염 한의 치험례
   type: education
   format: in-person
   sessions: [2025-09-24]
+  time: "19:00"
   venue: PCU College
-  confirmed: false
+  confirmed: true
+
+- id: sports-injury-2025
+  title: 스포츠 부상, 한의학으로 바라보다
+  type: education
+  format: in-person
+  sessions: [2025-10-25]
+  time: "17:00–21:00"
+  venue: BCIT
+  confirmed: true
+
+- id: saam-2025
+  title: 실전 사암침의 임상활용
+  type: education
+  format: in-person
+  sessions: [2025-11-19]
+  time: "19:00–21:00"
+  venue: PCU College
+  confirmed: true
 
 - id: year-end-2025
   title: 2025 송년회
