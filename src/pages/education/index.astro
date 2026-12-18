@@ -1,0 +1,55 @@
+---
+import PostList from '../../components/PostList.astro';
+import PageLayout from '../../layouts/PageLayout.astro';
+import ActivityRow from '../../components/ActivityRow.astro';
+import ActivityFilter, { type FilterItem } from '../../components/ActivityFilter';
+import { upcoming, past, today, FORMAT_LABEL, TYPE_LABEL, formatSessions, relationLabel } from '../../lib/activities';
+import { getPosts, postUrlBySlug } from '../../lib/posts';
+
+const day = today();
+const urls = await postUrlBySlug();
+const next = upcoming(day);
+const items: FilterItem[] = past(day).map((a) => ({
+  id: a.id,
+  title: a.title,
+  format: a.format,
+  formatLabel: FORMAT_LABEL[a.format],
+  typeLabel: a.sessions.length > 1 ? `${TYPE_LABEL[a.type]} ${a.sessions.length}회` : TYPE_LABEL[a.type],
+  when: formatSessions(a) + (a.time ? ` · ${a.time}` : ''),
+  note: [relationLabel(a), a.fee ?? null, a.venue ?? null].filter(Boolean).join(' · '),
+  href: a.post ? urls.get(a.post) : undefined,
+}));
+const posts = await getPosts('education');
+---
+<PageLayout title="교육·세미나" description="KOMAA 회원을 위한 임상 강의, 실습 워크숍, 파트너 협회·학회와 함께한 강좌" wide>
+  <p class="max-w-2xl text-base leading-relaxed text-text-2">
+    KOMAA는 회원들의 임상 역량 강화를 위해 정기적인 교육·세미나를 진행합니다. 최신 임상 주제, 보험·정책 관련 정보, 실제 케이스 기반 워크숍을 다룹니다.
+  </p>
+
+  <section aria-labelledby="up" class="mt-10">
+    <h2 id="up" class="text-xl font-bold text-ink">예정된 교육</h2>
+    {
+      next.length ? (
+        <ul class="mt-3 flex flex-col gap-2.5">
+          {next.map((a) => (
+            <ActivityRow activity={a} when="first" postUrl={a.post ? urls.get(a.post) : undefined} />
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-3 rounded-card border border-dashed border-line-strong bg-surface px-6 py-5 text-[15px] text-muted">
+          지금 예정된 교육이 없습니다. 다음 일정이 확정되면 여기에 먼저 올라옵니다.
+        </p>
+      )
+    }
+  </section>
+
+  <section aria-labelledby="past" class="mt-12">
+    <h2 id="past" class="mb-4 text-xl font-bold text-ink">지난 교육·행사</h2>
+    <ActivityFilter client:visible items={items} />
+  </section>
+
+  <section aria-labelledby="posts" class="mt-12">
+    <h2 id="posts" class="text-xl font-bold text-ink">교육 안내 글</h2>
+    <div class="mt-3"><PostList posts={posts} /></div>
+  </section>
+</PageLayout>

@@ -1,0 +1,38 @@
+---
+import { mainNav, joinLink, site } from '../data/navigation';
+const path = Astro.url.pathname;
+const isActive = (url: string) => (url === '/' ? path === '/' : path.startsWith(url));
+---
+<header class="border-b border-line bg-surface">
+  <div class="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-6 py-3.5">
+    <a href="/" class="flex items-center gap-2.5 text-ink no-underline hover:text-ink">
+      <img src="/assets/images/komaa-logo-nobg.png" alt="" width="40" height="40" class="h-10 w-10 object-contain" />
+      <span class="flex flex-col leading-tight">
+        <strong class="text-[17px] tracking-[0.04em]">{site.short}</strong>
+        <span class="text-xs text-muted">{site.title}</span>
+      </span>
+    </a>
+    <nav aria-label="주 메뉴" class="flex flex-wrap items-center gap-1 text-[15px]">
+      {
+        mainNav.map((item) => (
+          <a
+            href={item.url}
+            aria-current={isActive(item.url) ? 'page' : undefined}
+            class:list={[
+              'rounded-md px-3 py-2.5 no-underline',
+              isActive(item.url) ? 'font-bold text-ink' : 'text-text-2 hover:text-ink',
+            ]}
+          >
+            {item.title}
+          </a>
+        ))
+      }
+      <a
+        href={joinLink.url}
+        class="ml-1 rounded-lg bg-accent px-4 py-2.5 font-medium text-white no-underline hover:bg-accent-hover hover:text-white"
+      >
+        {joinLink.title}
+      </a>
+    </nav>
+  </div>
+</header>

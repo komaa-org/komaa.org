@@ -1,0 +1,63 @@
+---
+// 마크다운 페이지(src/content/pages)와 공지·교육 글(src/content/posts)을
+// Jekyll 시절과 같은 주소로 만든다.
+//   페이지: front matter 의 permalink (예: /about/, /dues/)
+//   글:     /:categories/:title/ (예: /education/shoulder-workshop-2026/)
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { postPath, formatDate, type Post } from '../lib/posts';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  const posts = await getCollection('posts');
+  return [
+    ...pages.map((entry) => ({
+      params: { path: entry.data.permalink.replace(/^\/|\/$/g, '') },
+      props: { kind: 'page' as const, entry },
+    })),
+    ...posts.map((entry) => ({
+      params: { path: postPath(entry) },
+      props: { kind: 'post' as const, entry },
+    })),
+  ];
+}
+
+const { kind, entry } = Astro.props;
+const { Content } = await render(entry);
+const CAT_LABEL: Record<string, { label: string; url: string }> = {
+  education: { label: '교육·세미나', url: '/education/' },
+  notice: { label: '공지사항', url: '/notices/' },
+};
+const post = kind === 'post' ? (entry as Post) : null;
+---
+{
+  kind === 'page' ? (
+    <PageLayout title={entry.data.title} description={entry.data.excerpt} sidebar={Boolean(entry.data.sidebar)}>
+      <div class="prose-komaa">
+        <Content />
+      </div>
+    </PageLayout>
+  ) : (
+    <BaseLayout title={entry.data.title} description={entry.data.excerpt}>
+      <article class="mx-auto max-w-[920px] px-6 pb-16 pt-10">
+        <nav aria-label="분류" class="flex flex-wrap gap-2 text-sm">
+          {post!.data.categories.map((c) =>
+            CAT_LABEL[c] ? (
+              <a href={CAT_LABEL[c].url} class="rounded-full bg-sand px-3 py-1.5 text-text-2 no-underline hover:text-ink">
+                {CAT_LABEL[c].label}
+              </a>
+            ) : null,
+          )}
+        </nav>
+        <h1 class="mt-4 font-serif text-3xl font-bold leading-snug text-ink md:text-4xl">{entry.data.title}</h1>
+        <p class="mt-3 text-sm text-muted">
+          게시 <time datetime={post!.data.date.toISOString()}>{formatDate(post!.data.date)}</time>
+        </p>
+        <div class="prose-komaa mt-8">
+          <Content />
+        </div>
+      </article>
+    </BaseLayout>
+  )
+}

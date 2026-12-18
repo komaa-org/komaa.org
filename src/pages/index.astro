@@ -1,0 +1,116 @@
+---
+import PostList from '../components/PostList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Dashboard from '../components/Dashboard.astro';
+import ActivityRow from '../components/ActivityRow.astro';
+import Partners from '../components/Partners.astro';
+import { upcoming, past, today } from '../lib/activities';
+import { getPosts, postUrlBySlug } from '../lib/posts';
+import { site } from '../data/navigation';
+
+const day = today();
+const year = Number(day.slice(0, 4));
+const urls = await postUrlBySlug();
+const next = upcoming(day).slice(0, 3);
+const recent = past(day).slice(0, 4);
+const notices = (await getPosts('notice')).slice(0, 3);
+
+const benefits = [
+  { title: '지속적인 보수교육', body: '매년 진행되는 정기 세미나와 학술 대회를 통해 회원들의 임상 실력을 향상시킵니다.' },
+  { title: '전문가 네트워크', body: '캐나다 전역의 한의사들과 교류하며 임상 노하우를 공유하고 함께 성장합니다.' },
+  { title: '권익 보호 & 지원', body: '한의사의 법적 보호와 권익을 대변하며, 안전한 진료 환경을 조성합니다.' },
+  { title: '전문 교육·세미나', body: '최신 임상 지식과 보험·정책 정보를 다루는 정기 교육 프로그램을 제공합니다.' },
+  { title: '회원 네트워킹', body: '캐나다 전역의 한의사들과 교류하고, 임상 케이스와 노하우를 공유할 수 있는 장을 마련합니다.' },
+  { title: '정책·보험 대응', body: '정부·보험사와의 소통 창구로서, 한의사의 권익을 지키기 위한 공동 대응을 진행합니다.' },
+];
+---
+<BaseLayout>
+  <section class="bg-ink text-on-ink">
+    <div class="mx-auto flex max-w-[1180px] flex-wrap items-end justify-between gap-10 px-6 pb-16 pt-16 md:pt-20">
+      <div class="min-w-0 flex-[1_1_520px]">
+        <p class="text-sm tracking-[0.12em] text-on-ink-2">{site.titleEn.toUpperCase()}</p>
+        <h1 class="mt-3.5 font-serif text-4xl font-bold leading-snug md:text-[46px]">
+          임상 역량 강화의 중심,<br />캐나다 한의사 협회
+        </h1>
+        <p class="mt-5 max-w-xl text-[17px] leading-relaxed text-on-ink-2">
+          KOMAA는 캐나다 내 한의학의 발전과 한의사들의 권익 보호를 위해 설립된 전문 직능 단체입니다. 실전 임상 특강, 정기 학술 세미나, 신규 한의사 멘토링으로 회원의 임상 활동을 지원합니다.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/membership/" class="rounded-lg bg-accent px-5 py-3.5 text-base font-bold text-white no-underline hover:bg-accent-hover hover:text-white">회원가입</a>
+          <a href="/dues/" class="rounded-lg border border-on-ink-2/60 px-5 py-3.5 text-base font-medium text-on-ink no-underline hover:bg-ink-2 hover:text-on-ink">연회비 납부</a>
+        </div>
+      </div>
+      <img src="/assets/images/komaa-logo-nobg.png" alt="" width="220" height="220" class="hidden w-44 opacity-90 md:block" />
+    </div>
+  </section>
+
+  <Dashboard year={year} />
+
+  <section class="mx-auto max-w-[1180px] px-6 py-8">
+    <div class="flex flex-wrap gap-6">
+      <div class="min-w-0 flex-[1_1_420px]">
+        <h2 class="font-serif text-2xl font-bold text-ink">다가오는 교육·행사</h2>
+        {
+          next.length ? (
+            <ul class="mt-4 flex flex-col gap-2.5">
+              {next.map((a) => (
+                <ActivityRow activity={a} when="first" postUrl={a.post ? urls.get(a.post) : undefined} />
+              ))}
+            </ul>
+          ) : (
+            <div class="mt-4 rounded-card border border-dashed border-line-strong bg-surface px-6 py-7">
+              <p class="font-medium text-ink">지금 예정된 행사가 없습니다</p>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                다음 일정은 확정되는 대로 이곳과 공지사항에 올라옵니다.
+              </p>
+            </div>
+          )
+        }
+      </div>
+      <div class="min-w-0 flex-[1_1_420px]">
+        <h2 class="font-serif text-2xl font-bold text-ink">최근 지난 행사</h2>
+        <ul class="mt-4 flex flex-col gap-2.5">
+          {recent.map((a) => <ActivityRow activity={a} when="last" postUrl={a.post ? urls.get(a.post) : undefined} />)}
+        </ul>
+        <a href="/education/" class="mt-3 inline-block py-2.5 font-medium">교육·세미나 전체 보기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="notice-title" class="mx-auto max-w-[1180px] px-6 py-8">
+    <h2 id="notice-title" class="font-serif text-2xl font-bold text-ink">최근 공지사항</h2>
+    <div class="mt-4"><PostList posts={notices} /></div>
+    <a href="/notices/" class="mt-3 inline-block py-2.5 font-medium">공지사항 전체 보기 →</a>
+  </section>
+
+  <section aria-labelledby="why-title" class="mx-auto max-w-[1180px] px-6 py-8">
+    <h2 id="why-title" class="font-serif text-2xl font-bold text-ink">왜 KOMAA에 가입해야 하나요?</h2>
+    <div class="mt-5 grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4">
+      {
+        benefits.map((b) => (
+          <div class="rounded-card border border-line bg-surface p-6">
+            <h3 class="text-[17px] font-bold text-ink">{b.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-text-2">{b.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <Partners />
+
+  <section aria-labelledby="ig-title" class="mx-auto max-w-[1180px] px-6 pb-16 pt-8">
+    <h2 id="ig-title" class="font-serif text-2xl font-bold text-ink">KOMAA on Instagram</h2>
+    <p class="mt-2 text-[15px] text-text-2">
+      최신 소식과 행사 사진은 <a href={site.instagram} rel="noopener">@komaa_canada</a>에서 확인하세요.
+    </p>
+    <script is:inline src="https://cdn.lightwidget.com/widgets/lightwidget.js"></script>
+    <iframe
+      src="https://cdn.lightwidget.com/widgets/7d6d91d737dc567e8ba9050086db3ee3.html"
+      title="KOMAA 인스타그램 최신 게시물"
+      loading="lazy"
+      scrolling="no"
+      class="lightwidget-widget mt-4 w-full overflow-hidden border-0"
+      style="min-height: 320px"></iframe>
+  </section>
+</BaseLayout>

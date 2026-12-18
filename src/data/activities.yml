@@ -1,0 +1,122 @@
+# KOMAA 협회 활동 기록 (홈 대시보드와 "다가오는 교육·행사"의 단일 소스)
+#
+# 새 행사를 올릴 때: 공지 글(src/content/posts)과 함께 여기에도 한 항목을 추가한다.
+# 행사 날짜(sessions)가 지나면 다음 빌드부터 자동으로 "지난 행사"로 옮겨진다.
+# 이 파일은 공개 저장소에 있으므로 회원 이름, 연락처, 참석자 명단, 금액 내역은 넣지 않는다.
+#
+# 필드
+#   id         고유 이름 (영문 소문자, 하이픈)
+#   title      사이트에 보일 제목
+#   type       education | workshop | meeting | admin   (admin 은 대시보드 집계에서 빠짐)
+#   format     online | in-person | hybrid | unknown
+#   sessions   행사 날짜 목록 (YYYY-MM-DD, 밴쿠버 시간 기준)
+#   time       표시용 시간 (선택)
+#   venue      장소 (선택, 공개된 장소만)
+#   partner    함께한 파트너 협회·학회 이름 (선택, 예: AAAMA, NAANA)
+#   relation   partner 가 있을 때 관계 (선택)
+#                joint   KOMAA 와 파트너가 공동 개최
+#                partner 파트너가 주관하고 KOMAA 회원이 함께한 연계 활동
+#              (없으면 KOMAA 주관. 대시보드의 협회 활동 수에는 KOMAA 주관과 공동 개최만 들어간다)
+#   fee        참가비 안내 (선택)
+#   post       관련 공지 글 파일 이름에서 날짜를 뺀 부분 (선택)
+#   confirmed  false 면 세부 내용이 아직 확인되지 않은 항목
+
+- id: annual-dues-2026
+  title: 2026년 연회비 납부 안내
+  type: admin
+  format: online
+  sessions: [2026-01-01]
+  post: notice-2026-annual-dues
+  confirmed: true
+
+- id: lecture-2026-01
+  title: 영기·위기·삼초
+  type: education
+  format: in-person
+  sessions: [2026-01-30]
+  confirmed: true
+
+- id: agm-2026
+  title: 2026 정기총회
+  type: meeting
+  format: in-person
+  sessions: [2026-04-04]
+  time: "18:00"
+  venue: Cameron Community Centre
+  fee: 무료
+  confirmed: true
+
+- id: societies-annual-report-2026
+  title: BC Societies 연례 보고서 제출
+  type: admin
+  format: online
+  sessions: [2026-04-15]
+  confirmed: true
+
+- id: shoulder-workshop-2026
+  title: 어깨 실전 워크샵 & 간담회
+  type: workshop
+  format: in-person
+  sessions: [2026-05-23]
+  time: "18:00–20:30"
+  venue: Greenleaf Clinic, Vancouver
+  fee: 회원 무료 (선착순 12명)
+  post: shoulder-workshop-2026
+  confirmed: true
+
+- id: wenbing-seminar-2026
+  title: 온병학 임상 입문
+  type: education
+  format: online
+  sessions: [2026-05-27]
+  time: "19:30–21:30"
+  partner: AAAMA
+  relation: joint
+  fee: KOMAA·AAAMA 정회원 무료
+  post: wenbing-seminar-2026
+  confirmed: true
+
+- id: pain-neuroscience-series-2026
+  title: 통증의 신경과학 3강 시리즈
+  type: education
+  format: online
+  sessions: [2026-06-09, 2026-06-16, 2026-06-23]
+  time: "19:00–21:00"
+  fee: 회원 무료
+  post: pain-neuroscience-series-2026
+  confirmed: true
+
+- id: medical-history-lecture-series-2026
+  title: 의학사 초청 특강 3부작
+  type: education
+  format: online
+  sessions: [2026-07-22, 2026-07-29, 2026-08-05]
+  time: "19:00–21:00"
+  partner: AAAMA
+  relation: joint
+  fee: KOMAA·AAAMA 회원
+  post: medical-history-lecture-series-2026
+  confirmed: true
+
+# 2026-10-18 응급처치 재인증 단체 수업은 외부 교육기관이 주관한 수업이라 협회 활동에서 뺐다.
+
+# 파트너 학회 주관 연계 활동 (NAANA 강의는 AAAMA 온라인 강의실로 진행)
+- id: naana-acupotomy-anatomy-2026
+  title: NAANA 도침해부학 4강 (목·얼굴, 어깨·팔·손목, 허리, 골반·무릎·발목)
+  type: education
+  format: online
+  sessions: [2026-03-18, 2026-06-10, 2026-08-05, 2026-10-07]
+  time: "19:00–21:00"
+  partner: NAANA
+  relation: partner
+  confirmed: true
+
+- id: naana-virginia-handson-2026
+  title: NAANA 도침 현장 실습 (버지니아)
+  type: workshop
+  format: in-person
+  sessions: [2026-04-11, 2026-04-12]
+  venue: Annandale, Virginia (미국)
+  partner: NAANA
+  relation: partner
+  confirmed: true

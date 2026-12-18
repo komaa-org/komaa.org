@@ -1,0 +1,38 @@
+---
+import { type Activity, FORMAT_LABEL, lastDay, firstDay, relationLabel } from '../lib/activities';
+
+interface Props {
+  activity: Activity;
+  postUrl?: string;
+  /** 지난 행사는 마지막 회차, 다가오는 행사는 첫 회차 날짜를 크게 보여준다. */
+  when: 'first' | 'last';
+}
+const { activity: a, postUrl, when } = Astro.props;
+const day = when === 'first' ? firstDay(a) : lastDay(a);
+const [, m, d] = day.split('-').map(Number);
+const meta = [
+  FORMAT_LABEL[a.format],
+  a.sessions.length > 1 ? `${a.sessions.length}회` : null,
+  relationLabel(a),
+  a.fee ?? null,
+]
+  .filter(Boolean)
+  .join(' · ');
+---
+<li class="flex items-center gap-4 rounded-card border border-line bg-surface px-5 py-3.5">
+  <span class="w-16 shrink-0 text-center text-[13px] leading-snug text-muted">
+    <strong class="block text-xl text-ink">{d}</strong>{m}월
+  </span>
+  <span class="min-w-0 flex-1">
+    {
+      postUrl ? (
+        <a href={postUrl} class="text-base font-medium text-text no-underline hover:text-ink hover:underline">
+          {a.title}
+        </a>
+      ) : (
+        <span class="text-base font-medium">{a.title}</span>
+      )
+    }
+    <span class="mt-0.5 block text-[13px] text-muted">{meta}</span>
+  </span>
+</li>

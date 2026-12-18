@@ -1,0 +1,46 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { aboutSidebar } from '../data/navigation';
+
+interface Props {
+  title: string;
+  description?: string;
+  sidebar?: boolean;
+  wide?: boolean;
+}
+const { title, description, sidebar = false, wide = false } = Astro.props;
+const path = Astro.url.pathname;
+---
+<BaseLayout title={title} description={description}>
+  <div class="mx-auto flex max-w-[1180px] flex-wrap gap-10 px-6 pb-16 pt-12">
+    {
+      sidebar && (
+        <nav aria-label="협회 안내" class="w-full shrink-0 md:w-52">
+          <p class="mb-2 text-sm font-bold text-muted">협회 안내</p>
+          <ul class="flex flex-wrap gap-1 md:flex-col">
+            {aboutSidebar.map((item) => (
+              <li>
+                <a
+                  href={item.url}
+                  aria-current={path === item.url ? 'page' : undefined}
+                  class:list={[
+                    'block rounded-md px-3 py-2 no-underline',
+                    path === item.url ? 'bg-jade-soft font-bold text-ink' : 'text-text-2 hover:bg-sand',
+                  ]}
+                >
+                  {item.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    <article class:list={['min-w-0 flex-[999_1_560px]', !wide && 'max-w-3xl']}>
+      <h1 class="font-serif text-3xl font-bold text-ink md:text-4xl">{title}</h1>
+      <div class="mt-8">
+        <slot />
+      </div>
+    </article>
+  </div>
+</BaseLayout>

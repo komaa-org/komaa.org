@@ -1,0 +1,17 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts();
+const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
+---
+<PageLayout title="연도별 글">
+  {
+    years.map((y) => (
+      <section class="mt-8 first:mt-0">
+        <h2 id={String(y)} class="mb-3 text-xl font-bold text-ink">{y}</h2>
+        <PostList posts={posts.filter((p) => p.data.date.getFullYear() === y)} />
+      </section>
+    ))
+  }
+</PageLayout>
