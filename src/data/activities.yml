@@ -30,11 +30,11 @@
   confirmed: true
 
 - id: lecture-2026-01
-  title: KOMAA 강의
+  title: 영기·위기·삼초
   type: education
   format: unknown
   sessions: [2026-01-30]
-  confirmed: false
+  confirmed: true
 
 - id: agm-2026
   title: 2026 정기총회

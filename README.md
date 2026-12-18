@@ -126,4 +126,3 @@ npm run preview   # 빌드 결과 미리보기
 - `src/data/executives.yml` 의 사진·서명은 임시 이미지(placehold.co)이고, 직함은 "2024–2025" 기준입니다.
 - 교육 글 대부분은 글 안에 자체 `<style>` 과 글꼴을 갖고 있어 사이트 공통 디자인과 모양이 다릅니다. 새 글은 DESIGN.md 의 규칙을 따르고, 예전 글은 그대로 둡니다.
 - `public/assets/js/` 의 instafeed 스크립트는 어떤 페이지에서도 쓰지 않습니다. Instagram 은 LightWidget iframe 으로 보여줍니다.
-- `activities.yml` 의 `confirmed: false` 항목(1월 강의 주제)은 내용 확인이 필요합니다.
