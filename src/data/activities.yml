@@ -181,12 +181,13 @@
   confirmed: true
 
 - id: lecture-2025-06
-  title: KOMAA 정기 강의
+  title: 사상의학 & 팔체질의학 입문
   type: education
   format: in-person
   sessions: [2025-06-28]
+  time: "17:00–21:00"
   venue: BCIT
-  confirmed: false
+  confirmed: true
 
 - id: symposium-2025
   title: 제1회 KOMAA 북미 합동 한의학 심포지엄
@@ -198,7 +199,7 @@
   confirmed: true
 
 - id: seminar-2025-09
-  title: 자가면역 질환의 이해와 류마티스 관절염 치험례
+  title: 자가면역 질환의 이해와 류마티스 관절염 한의 치험례
   type: education
   format: in-person
   sessions: [2025-09-24]
