@@ -1,0 +1,19 @@
+---
+import { site } from '../data/navigation';
+const year = new Date().getFullYear();
+---
+<footer class="mt-auto bg-ink text-on-ink-2">
+  <div class="mx-auto flex max-w-[1180px] flex-wrap justify-between gap-4 px-6 py-8 text-sm">
+    <div>
+      <p class="font-bold text-on-ink">{site.short} · {site.title}</p>
+      <p class="mt-1">{site.titleEn}</p>
+      <p class="mt-1"><a class="text-on-ink-2 hover:text-on-ink" href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <nav aria-label="바닥글" class="flex flex-wrap items-start gap-x-5 gap-y-2">
+      <a class="text-on-ink-2 hover:text-on-ink" href="/privacy-policy/">개인정보처리방침</a>
+      <a class="text-on-ink-2 hover:text-on-ink" href="/bylaws/">정관·규정</a>
+      <a class="text-on-ink-2 hover:text-on-ink" href={site.instagram} rel="noopener">Instagram</a>
+    </nav>
+    <p class="w-full text-on-ink-2/80">© {year} {site.short}</p>
+  </div>
+</footer>

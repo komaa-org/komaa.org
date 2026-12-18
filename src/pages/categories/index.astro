@@ -1,0 +1,17 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts();
+const cats = [...new Set(posts.flatMap((p) => p.data.categories))].sort();
+---
+<PageLayout title="분류별 글">
+  {
+    cats.map((c) => (
+      <section class="mt-8 first:mt-0">
+        <h2 id={c} class="mb-3 text-xl font-bold text-ink">{c}</h2>
+        <PostList posts={posts.filter((p) => p.data.categories.includes(c))} />
+      </section>
+    ))
+  }
+</PageLayout>

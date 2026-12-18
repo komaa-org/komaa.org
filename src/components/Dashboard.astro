@@ -1,0 +1,78 @@
+---
+import { stats } from '../lib/activities';
+
+interface Props {
+  year: number;
+}
+const { year } = Astro.props;
+const s = stats(year);
+const names = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
+const max = Math.max(1, ...s.byMonth);
+const chartLabel =
+  '월별 횟수: ' + s.byMonth.map((c, i) => `${names[i]} ${c}회`).join(', ');
+const total = Math.max(1, s.online + s.inPerson + s.unknown);
+const kpis = [
+  { label: '교육 프로그램', value: `${s.programs}`, note: '강의·세미나·워크숍' },
+  { label: '행사·강의 일정', value: `${s.sessions}회`, note: '정기총회 포함' },
+  { label: 'AAAMA 등 공동 개최', value: `${s.partnered}`, note: '파트너 협회와 함께' },
+  { label: '온라인 진행', value: `${s.online}회`, note: `대면 ${s.inPerson}회` },
+];
+---
+<section aria-labelledby="dash-title" class="mx-auto max-w-[1180px] px-6 pb-6 pt-14">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h2 id="dash-title" class="font-serif text-3xl font-bold text-ink">{year} 협회 활동 한눈에 보기</h2>
+    <p class="text-sm text-muted">협회 공지와 일정 기준 · 빌드할 때 자동 집계</p>
+  </div>
+
+  <div class="mt-6 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+    {
+      kpis.map((k) => (
+        <div class="rounded-card border border-line bg-surface px-6 py-5">
+          <p class="text-sm text-muted">{k.label}</p>
+          <p class="mt-1.5 text-4xl font-bold leading-tight text-ink">{k.value}</p>
+          <p class="mt-2 text-[13px] text-muted">{k.note}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="mt-4 flex flex-wrap gap-4">
+    <div class="min-w-0 flex-[999_1_560px] rounded-card border border-line bg-surface px-6 py-5">
+      <h3 class="text-[17px] font-bold text-ink">월별 행사·강의 횟수</h3>
+      <div role="img" aria-label={chartLabel} class="mt-4 flex h-44 items-end gap-2 border-b border-line-strong">
+        {
+          s.byMonth.map((c) => (
+            <div class="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+              <span aria-hidden="true" class="text-xs text-text-2">{c || ''}</span>
+              <div
+                aria-hidden="true"
+                class:list={['w-full max-w-9 rounded-t-md', c ? 'bg-jade' : 'bg-line']}
+                style={`height: ${c ? Math.round((c / max) * 132) : 3}px`}
+              />
+            </div>
+          ))
+        }
+      </div>
+      <div aria-hidden="true" class="mt-2 flex gap-2">
+        {names.map((n) => <span class="flex-1 text-center text-xs text-muted">{n}</span>)}
+      </div>
+    </div>
+
+    <div class="min-w-0 flex-[1_1_300px] rounded-card border border-line bg-surface px-6 py-5">
+      <h3 class="text-[17px] font-bold text-ink">진행 방식</h3>
+      <div aria-hidden="true" class="mt-5 flex h-3.5 overflow-hidden rounded-full">
+        <div class="bg-jade" style={`flex: ${s.online}`} />
+        <div class="bg-ochre" style={`flex: ${s.inPerson}`} />
+        <div class="bg-line-strong" style={`flex: ${s.unknown}`} />
+      </div>
+      <ul class="mt-4 flex flex-col gap-2.5 text-[15px]">
+        <li class="flex justify-between"><span><span aria-hidden="true" class="mr-2 inline-block h-2.5 w-2.5 rounded-sm bg-jade" />온라인 (Zoom)</span><strong>{s.online}회</strong></li>
+        <li class="flex justify-between"><span><span aria-hidden="true" class="mr-2 inline-block h-2.5 w-2.5 rounded-sm bg-ochre" />대면</span><strong>{s.inPerson}회</strong></li>
+        {s.unknown > 0 && (
+          <li class="flex justify-between text-muted"><span><span aria-hidden="true" class="mr-2 inline-block h-2.5 w-2.5 rounded-sm bg-line-strong" />방식 미정</span><strong>{s.unknown}회</strong></li>
+        )}
+      </ul>
+      <p class="mt-4 text-xs text-muted">전체 {total}회 기준</p>
+    </div>
+  </div>
+</section>

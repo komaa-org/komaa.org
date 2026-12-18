@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* 디자인 토큰. 이름과 값의 근거는 DESIGN.md 에 있다. */
+@theme {
+  --font-sans: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --font-serif: "Noto Serif KR", "Apple SD Gothic Neo", serif;
+
+  --color-ink: #12352f; /* 브랜드 진녹색: 헤더 강조, 히어로, 푸터 */
+  --color-ink-2: #1b463c; /* 히어로 위 카드 */
+  --color-jade: #1f6b5a; /* 차트 막대, 온라인 표시 */
+  --color-jade-soft: #e3efea;
+  --color-ochre: #c98a2b; /* 대면 표시 */
+  --color-ochre-soft: #f6e8d2;
+  --color-ochre-ink: #7a4b0c;
+  --color-accent: #b5532c; /* 주요 행동 버튼(회원가입) */
+  --color-accent-hover: #96421f;
+  --color-paper: #f6f4ee; /* 페이지 바탕 */
+  --color-surface: #ffffff; /* 카드 */
+  --color-sand: #f1ede4; /* 보조 칩, 안내 상자 */
+  --color-line: #e3ded2; /* 카드 테두리 */
+  --color-line-strong: #c9c2b2;
+  --color-text: #1c2522;
+  --color-text-2: #3b4743;
+  --color-muted: #55625d;
+  --color-on-ink: #f6f4ee;
+  --color-on-ink-2: #d6e4de;
+
+  --radius-card: 12px;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+  a {
+    color: var(--color-jade);
+  }
+  a:hover {
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ochre);
+    outline-offset: 2px;
+  }
+}
+
+/* 마크다운 본문 (협회 소개, 정관, 공지 글 등) */
+@layer components {
+  .prose-komaa {
+    line-height: 1.8;
+    font-size: 1rem;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+  .prose-komaa > * + * {
+    margin-top: 1em;
+  }
+  .prose-komaa h1,
+  .prose-komaa h2,
+  .prose-komaa h3,
+  .prose-komaa h4 {
+    color: var(--color-ink);
+    line-height: 1.4;
+    font-weight: 700;
+  }
+  .prose-komaa h1 {
+    font-size: 1.75rem;
+    margin-top: 1.6em;
+  }
+  .prose-komaa h2 {
+    font-size: 1.4rem;
+    margin-top: 1.8em;
+  }
+  .prose-komaa h3 {
+    font-size: 1.15rem;
+    margin-top: 1.5em;
+  }
+  .prose-komaa ul {
+    list-style: disc;
+    padding-left: 1.4em;
+  }
+  .prose-komaa ol {
+    list-style: decimal;
+    padding-left: 1.4em;
+  }
+  .prose-komaa li + li {
+    margin-top: 0.3em;
+  }
+  .prose-komaa a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-komaa hr {
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    margin: 2em 0;
+  }
+  .prose-komaa table {
+    width: 100%;
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+  }
+  .prose-komaa th,
+  .prose-komaa td {
+    border: 1px solid var(--color-line);
+    padding: 0.5em 0.75em;
+    text-align: left;
+  }
+  .prose-komaa th {
+    background: var(--color-sand);
+  }
+  .prose-komaa blockquote {
+    border-left: 3px solid var(--color-line-strong);
+    padding-left: 1em;
+    color: var(--color-text-2);
+  }
+  .prose-komaa img {
+    max-width: 100%;
+    height: auto;
+  }
+}
