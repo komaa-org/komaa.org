@@ -13,10 +13,10 @@ layout: single
 
 ### 1. 기존 정회원 (Existing Member)
 
-2026년도 정기 연회비 납부 항목입니다.
+2027년도 정기 연회비 납부 항목입니다.
 
 <div class="notice--info" style="text-align: center; padding: 2em;">
-  <h3>2026 연회비 (Annual Dues)</h3>
+  <h3>2027 연회비 (Annual Dues)</h3>
   <p style="font-size: 1.2em; font-weight: bold;">$150 CAD</p>
   <a href="https://buy.stripe.com/4gM28k1eY44j4y6aja2Fa09" class="btn btn--success btn--large" target="_blank">연회비 납부하기 (Payment Link)</a>
 </div>
