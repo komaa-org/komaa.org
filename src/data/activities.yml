@@ -188,12 +188,31 @@
   confirmed: true
 
 - id: seminar-2025-09
-  title: KOMAA 세미나
+  title: 자가면역 질환의 이해와 류마티스 관절염 치험례
   type: education
   format: in-person
   sessions: [2025-09-24]
+  time: "19:00"
   venue: PCU College
-  confirmed: false
+  confirmed: true
+
+- id: sports-injury-2025
+  title: 스포츠 부상, 한의학으로 바라보다
+  type: education
+  format: in-person
+  sessions: [2025-10-25]
+  time: "17:00–21:00"
+  venue: BCIT
+  confirmed: true
+
+- id: saam-2025
+  title: 실전 사암침의 임상활용
+  type: education
+  format: in-person
+  sessions: [2025-11-19]
+  time: "19:00–21:00"
+  venue: PCU College
+  confirmed: true
 
 - id: year-end-2025
   title: 2025 송년회
