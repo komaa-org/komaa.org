@@ -6,7 +6,7 @@ _마지막 갱신: 2026-12-20 · 처음 내용은 README와 커밋 기록에서 
 
 ## 지금
 
-- 2026-12-18 Jekyll → Astro + Tailwind 전환과 새 디자인, 홈 연도별 활동 대시보드 (PR #5, #6). `main`에 push하면 GitHub Actions로 GitHub Pages에 배포됩니다.
+- 2026-12-18 Jekyll → Astro + Tailwind 전환과 새 디자인, 홈 연도별 활동 대시보드 (PR #5, #6). `master`에 push하면 GitHub Actions로 GitHub Pages에 배포됩니다.
 - 2023–2026 강의 주제 보강 (PR #7~#9), 2027 연회비 안내 글과 납부 페이지 갱신 (2026-12-18).
 
 ## 다음
