@@ -8,7 +8,3 @@ KOMAA 웹사이트(komaa.org) 저장소의 에이전트 진입점입니다. 공�
 4. [README.md](README.md): 구조, 명령, 콘텐츠 올리는 법
 
 코드나 문서를 바꾼 작업을 끝낼 때는 STATUS.md를 고치고, 새 결정은 DECISIONS.md 끝에 한 줄로 덧붙입니다.
-
-Jiman의 Mac에서 작업할 때는 그의 공용 에이전트 규칙(`~/workspace/agentos/AGENTS.md`)도 따르고, 끝낼 때 `session-log` 스킬로 기록할 수 있습니다:
-`~/workspace/agentos/skills/session-log/scripts/session-log.sh -a <에이전트> --done "..." --next "..." [--decision "..."]`
-이 저장소에 관한 것은 이 파일과 위 문서가 우선합니다.
